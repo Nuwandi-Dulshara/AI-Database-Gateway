@@ -1,0 +1,46 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ai-gateway-ollama
+    volumes:
+      - ollama_models:/root/.ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-database-gateway
+    depends_on:
+      ollama:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      DATABASE_PATH: /app/data/retail.db
+      APPROVED_DB_DIR: /app/data
+      LOG_PATH: /app/logs/gateway.log
+      APP_STATE_DB_PATH: /app/logs/app_state.db
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:7b}
+      DEFAULT_MAX_ROWS: ${DEFAULT_MAX_ROWS:-500}
+      HARD_MAX_ROWS: ${HARD_MAX_ROWS:-1000}
+      QUERY_TIMEOUT_MS: ${QUERY_TIMEOUT_MS:-5000}
+    volumes:
+      - gateway_data:/app/data
+      - gateway_logs:/app/logs
+    restart: unless-stopped
+
+volumes:
+  gateway_data:
+  gateway_logs:
+  ollama_models:
+
