@@ -1,18 +1,54 @@
+# Python
 .venv/
+venv/
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# C++ and build files
 *.so
 *.pyd
 *.dll
 *.dylib
+*.obj
+*.o
+*.exe
 build/
-cpp_gateway/build/
-.pytest_cache/
+dist/
+CMakeFiles/
+CMakeCache.txt
+cmake-build-*/
+
+# Database
 data/*.db
 data/*.db-wal
 data/*.db-shm
-logs/
-.env
-.DS_Store
 
+# Logs
+logs/
+*.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# IDE
+.vscode/
+.idea/
+
+# Frontend dependencies
+node_modules/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.bak
