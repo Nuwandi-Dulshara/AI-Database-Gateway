@@ -192,8 +192,3 @@ class LoggingService:
             ).fetchall()
         return [dict(r) for r in rows]
 
-    def delete_saved_query(self, query_id: int) -> None:
-        """Delete a saved SQL query by ID."""
-        with self._connect() as conn:
-            conn.execute("DELETE FROM saved_queries WHERE id = ?;", (query_id,))
-

@@ -1,0 +1,14 @@
+# Python
+*.py linguist-language=Python linguist-detectable=true
+
+# C++
+*.cpp linguist-language=C++ linguist-detectable=true
+*.h linguist-language=C++ linguist-detectable=true
+*.hpp linguist-language=C++ linguist-detectable=true
+
+# CMake
+CMakeLists.txt linguist-language=CMake
+*.cmake linguist-language=CMake
+
+# Docker
+Dockerfile linguist-language=Dockerfile
