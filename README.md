@@ -10,7 +10,7 @@ Streamlit UI (frontend/app.py)
         └── MCP Client (backend/mcp_client.py, stdio)
               └── FastMCP Server (backend/mcp_server.py)
                     └── DatabaseService (backend/database_service.py)
-                          └── C++17 pybind11 Gateway (cpp_gateway/ -> db_gateway)
+                          └── C++17 pybind11 Gateway (backend/cpp_gateway/ -> db_gateway)
                                 └── SQLite (SQLITE_OPEN_READONLY + authorizer + progress handler)
 ```
 
@@ -43,14 +43,14 @@ Manual SQL queries, Table Explorer, Dashboard, Analytics, and Reports all reuse 
 
 3. **Seed the retail SQLite database**
    ```bash
-   python database/seed_data.py --db-path ./data/retail.db
+   python backend/database/seed_data.py --db-path ./data/retail.db
    ```
    This deterministically creates 50 customers, 30 products (including low-stock items), and 200 orders (spanning 7+ months, including `completed`, `pending`, and `cancelled` orders). Monetary values are stored in integer USD cents.
 
 4. **Build the C++ `db_gateway` pybind11 extension**
    ```bash
-   cmake -S cpp_gateway -B cpp_gateway/build -DCMAKE_BUILD_TYPE=Release -Dpybind11_DIR="$(python -m pybind11 --cmakedir)"
-   cmake --build cpp_gateway/build --config Release
+   cmake -S backend/cpp_gateway -B backend/cpp_gateway/build -DCMAKE_BUILD_TYPE=Release -Dpybind11_DIR="$(python -m pybind11 --cmakedir)"
+   cmake --build backend/cpp_gateway/build --config Release
    ```
    Copy the compiled `db_gateway*.pyd` (Windows) or `db_gateway*.so` (Linux/macOS) into the project root so `import db_gateway` succeeds.
 
