@@ -187,7 +187,7 @@ def main() -> None:
     except Exception as exc:
         st.error(f"Gateway initialization failed: {exc}")
         st.info(
-            "Ensure the retail database is seeded (`python database/seed_data.py`) "
+            "Ensure the retail database is seeded (`python backend/database/seed_data.py`) "
             "and the C++ `db_gateway` extension is built."
         )
         return

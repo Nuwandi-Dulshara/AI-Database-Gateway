@@ -79,7 +79,7 @@ class DatabaseService:
         if db_gateway is None:
             raise RuntimeError(
                 f"C++ extension 'db_gateway' is not available: {_DB_GATEWAY_IMPORT_ERROR}. "
-                "Build cpp_gateway with CMake first."
+                "Build backend/cpp_gateway with CMake first."
             )
 
         self.approved_dir = Path(

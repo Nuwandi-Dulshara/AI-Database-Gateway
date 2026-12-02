@@ -5,7 +5,7 @@ from __future__ import annotations
 import sqlite3
 from pathlib import Path
 
-from database.seed_data import seed_database
+from backend.database.seed_data import seed_database
 
 
 def test_seed_is_idempotent_and_meets_counts(tmp_path: Path) -> None:
